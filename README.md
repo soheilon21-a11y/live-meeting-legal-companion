@@ -63,6 +63,22 @@ TTS audio is streamed directly and **not persisted** — if you want to save the
 - pytest + GitHub Actions (CI)
 - Astro static site (EN/DE)
 
+## Evaluation & Testing — LexEval
+
+LexEval is an experimental, report-only evaluation toolkit for Niyosh.
+
+- 20 synthetic English and German cases
+- 51 automated tests
+- Deterministic fixture evaluation for retrieval, citations, structured outputs, unsupported findings, latency, and failure taxonomy
+- Manual GitHub Actions workflow
+- `results.json` and `summary.md` uploaded as workflow artifacts
+
+The adapter runs separately with an isolated `DATA_DIR`. No real user documents, meetings, transcripts, consent records, or other user data are accessed.
+
+**Important limitation:** fixture evaluation tests the evaluation pipeline, not real model quality. The baseline is uncalibrated, and live-model evaluation requires separate review and approval.
+
+To run the workflow, go to **Actions → LexEval (report-only fixture evaluation) → Run workflow**.
+
 ## Transcription model
 
 Transcription uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper), included in `requirements.txt`. The model weights are cached once by running `python scripts/download_models.py` (with internet); afterwards transcription works fully offline. The model size is configurable via the `LIVE_WHISPER_MODEL` env var (default `small`).
