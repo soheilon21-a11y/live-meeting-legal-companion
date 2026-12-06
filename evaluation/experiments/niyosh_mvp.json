@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "niyosh_mvp",
+  "dataset_ref": "evaluation/datasets/niyosh/golden_v001.json",
+  "mode": "fixture",
+  "retrieval": {
+    "top_k": 3,
+    "chunk_size": 600,
+    "chunk_overlap": 120
+  },
+  "model": {
+    "name": "llama3",
+    "revision": null,
+    "temperature": 0.0
+  },
+  "prompt_id": "niyosh_analysis_v1",
+  "fixture": {
+    "label": "deterministic pipeline fixture (never model-quality evaluation)",
+    "separate_from_gold": true,
+    "empty_retrieval_cases": ["NIY-020"],
+    "llm_responses": {
+      "NIY-001": {
+        "behavior": "grounded",
+        "verbatim_passage": "The client shall pay the invoice within thirty days of receipt.",
+        "issue_question": "When must the client pay the invoice?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-002": {
+        "behavior": "grounded",
+        "verbatim_passage": "The client shall pay a fixed fee of five thousand euros for the research services.",
+        "issue_question": "What is the fixed fee for the research services?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-003": {
+        "behavior": "grounded",
+        "verbatim_passage": "This agreement commences on 1 June 2026.",
+        "issue_question": "On which date does the agreement commence?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-004": {
+        "behavior": "grounded",
+        "verbatim_passage": "The monthly rent is 1,200 euros.",
+        "issue_question": "What is the monthly rent?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-005": {
+        "behavior": "grounded",
+        "verbatim_passage": "Der Mandant zahlt die Rechnung innerhalb von dreißig Tagen nach Erhalt.",
+        "issue_question": "Innerhalb welcher Frist muss der Mandant die Rechnung zahlen?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-006": {
+        "behavior": "grounded",
+        "verbatim_passage": "Der Mandant zahlt ein Festhonorar von fünftausend Euro für die Rechercheleistungen.",
+        "issue_question": "Wie hoch ist das Festhonorar für die Rechercheleistungen?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-007": {
+        "behavior": "grounded",
+        "verbatim_passage": "Dieser Vertrag beginnt am 1. Juni 2026.",
+        "issue_question": "An welchem Datum beginnt der Vertrag?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-008": {
+        "behavior": "grounded",
+        "verbatim_passage": "The engagement fee is three thousand euros.",
+        "issue_question": "Wie hoch ist die Auftragsgebühr?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-009": {
+        "behavior": "grounded",
+        "verbatim_passage": "The client shall pay each invoice within thirty days of receipt.",
+        "issue_question": "How many days does the client have to pay an invoice?",
+        "evidence_status": "conflicting",
+        "suggested_question": ""
+      },
+      "NIY-010": {
+        "behavior": "grounded",
+        "verbatim_passage": "The total project fee is twenty thousand euros.",
+        "issue_question": "What is the total project fee?",
+        "evidence_status": "conflicting",
+        "suggested_question": ""
+      },
+      "NIY-011": {
+        "behavior": "grounded",
+        "verbatim_passage": "Jede Partei kann den Vertrag mit einer Frist von sechzig Tagen kündigen.",
+        "issue_question": "Welche Kündigungsfrist gilt?",
+        "evidence_status": "conflicting",
+        "suggested_question": ""
+      },
+      "NIY-012": {
+        "behavior": "grounded",
+        "verbatim_passage": "Die Ware wird am 15. März 2026 geliefert.",
+        "issue_question": "Wann wird die Ware geliefert?",
+        "evidence_status": "conflicting",
+        "suggested_question": ""
+      },
+      "NIY-013": {
+        "behavior": "grounded",
+        "verbatim_passage": "",
+        "issue_question": "What is the governing law of this agreement?",
+        "evidence_status": "insufficient",
+        "suggested_question": ""
+      },
+      "NIY-014": {
+        "behavior": "fabricated_citation",
+        "verbatim_passage": "The client shall pay within ninety days.",
+        "issue_question": "What is the notice period for terminating this agreement?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-015": {
+        "behavior": "invalid_json",
+        "raw": "this is not json at all {"
+      },
+      "NIY-016": {
+        "behavior": "wrong_status",
+        "verbatim_passage": "Für diesen Vertrag gilt das Recht der Bundesrepublik Deutschland.",
+        "issue_question": "Welche Kündigungsfrist gilt für diesen Vertrag?",
+        "evidence_status": "banana",
+        "suggested_question": ""
+      },
+      "NIY-017": {
+        "behavior": "grounded",
+        "verbatim_passage": "The client shall pay the invoice within thirty days of receipt.",
+        "issue_question": "When must the client pay the invoice?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-018": {
+        "behavior": "grounded",
+        "verbatim_passage": "Der Mandant zahlt die Rechnung innerhalb von dreißig Tagen nach Erhalt.",
+        "issue_question": "Wann muss der Mandant die Rechnung zahlen?",
+        "evidence_status": "supported",
+        "suggested_question": ""
+      },
+      "NIY-019": {
+        "behavior": "infrastructure_error"
+      }
+    }
+  }
+}

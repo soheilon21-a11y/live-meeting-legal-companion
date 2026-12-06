@@ -1,0 +1,76 @@
+name: LexEval (report-only fixture evaluation)
+
+# ---------------------------------------------------------------------------
+# LexEval is a report-only evaluation pipeline. This workflow:
+#   * triggers only via manual workflow_dispatch (no push / pull_request),
+#   * runs the LexEval test suite,
+#   * runs one deterministic fixture pipeline check (no live model, no model
+#     download, no Chroma integration smoke test),
+#   * uploads only results.json and summary.md as artifacts.
+#
+# Model-quality regressions and uncalibrated-baseline results are report-only
+# and never block merges or pull requests. Actual test failures, schema
+# validation failures, import errors, and fixture pipeline errors do fail the
+# workflow.
+#
+# Fixture output is pipeline/fixture evaluation — never model-quality
+# evaluation.
+# ---------------------------------------------------------------------------
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lexeval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Isolated environment outside the repository (never the developer's .venv).
+      - name: Create isolated venv (outside repository)
+        run: |
+          python -m venv "$RUNNER_TEMP/lexeval-venv"
+          "$RUNNER_TEMP/lexeval-venv/bin/python" -m pip install --upgrade pip
+          "$RUNNER_TEMP/lexeval-venv/bin/python" -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+
+      - name: Run LexEval tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: ".:backend"
+        run: |
+          "$RUNNER_TEMP/lexeval-venv/bin/python" -m pytest evaluation/tests/ -v -p no:cacheprovider
+
+      - name: Run deterministic fixture pipeline check (report-only, no live model)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: ".:backend"
+        run: |
+          "$RUNNER_TEMP/lexeval-venv/bin/python" -m lexeval.runner \
+            --experiment evaluation/experiments/niyosh_mvp.json \
+            --dataset evaluation/datasets/niyosh/golden_v001.json \
+            --output "$RUNNER_TEMP/lexeval-out" \
+            --baseline evaluation/baselines/niyosh_baseline.json \
+            --thresholds evaluation/thresholds/niyosh.json
+
+      - name: Stage report artifacts for upload
+        run: |
+          mkdir -p lexeval-artifacts
+          cp "$RUNNER_TEMP/lexeval-out/results.json" lexeval-artifacts/results.json
+          cp "$RUNNER_TEMP/lexeval-out/summary.md" lexeval-artifacts/summary.md
+
+      # Upload only results.json and summary.md (never datasets, source
+      # archives, real Niyosh data, or generated repositories).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexeval-fixture-report
+          path: |
+            lexeval-artifacts/results.json
+            lexeval-artifacts/summary.md

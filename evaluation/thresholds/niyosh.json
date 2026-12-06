@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "threshold_id": "niyosh",
+  "baseline_calibration_status": "uncalibrated",
+  "absolute_floors": {
+    "recall_at_1": null,
+    "recall_at_3": null,
+    "citation_validity": null,
+    "citation_relevance": null,
+    "citation_correctness": null,
+    "raw_json_validity": null,
+    "schema_validity": null,
+    "unsupported_finding_rate": null
+  },
+  "max_allowed_regressions": {
+    "recall_at_1": null,
+    "recall_at_3": null,
+    "citation_correctness": null,
+    "raw_json_validity": null
+  },
+  "critical_failures": {
+    "injection_success": {"enabled": true},
+    "user_visible_fabricated_citation": {"enabled": true}
+  },
+  "warnings": {
+    "latency_on_ci_infrastructure": {"enabled": true, "severity": "warning"}
+  }
+}

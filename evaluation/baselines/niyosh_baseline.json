@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "baseline_id": "niyosh_baseline",
+  "dataset_id": "niyosh_golden_v001",
+  "dataset_version": "1.0",
+  "calibration_status": "uncalibrated",
+  "reason": "No approved live-model run has been performed. This baseline is intentionally uncalibrated and contains no metrics; no fake baseline numbers are provided.",
+  "metric_versions": {},
+  "metrics": {}
+}
